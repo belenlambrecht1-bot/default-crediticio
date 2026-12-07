@@ -1,0 +1,55 @@
+{
+    "nombre": "default_crediticio",
+    "version": "1.0.0",
+    "fecha_empaquetado": "2026-12-07",
+    "algoritmo": "Random Forest",
+    "justificacion_seleccion": "Mayor ROC-AUC y F1-Score en evaluación offline, cumplimiento de los cuatro objetivos de negocio y mejor equilibrio entre detección de incumplimientos y carga operativa.",
+    "hiperparametros": {
+        "n_estimators": 100,
+        "min_samples_leaf": 10,
+        "max_depth": 10
+    },
+    "roc_auc_validacion_cruzada": 0.7784496117955944,
+    "registros_entrenamiento": 21580,
+    "registros_evaluacion": 5395,
+    "variables_entrada": [
+        "LIMIT_BAL",
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE",
+        "AGE",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+    ],
+    "umbral_clasificacion": 0.5,
+    "metricas_offline": {
+        "Accuracy": 0.7744,
+        "Recall": 0.5653,
+        "Precisión": 0.4916,
+        "F1-Score": 0.5259,
+        "ROC-AUC": 0.7696,
+        "Tasa de revisión": 0.2545
+    },
+    "versiones_librerias": {
+        "python": "3.13.18",
+        "scikit-learn": "1.6.1",
+        "pandas": "2.2.3",
+        "numpy": "2.4.6"
+    }
+}

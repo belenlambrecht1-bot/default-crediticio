@@ -1,7 +1,7 @@
 {
     "nombre": "default_crediticio",
     "version": "1.0.0",
-    "fecha_empaquetado": "2026-12-07",
+    "fecha_empaquetado": "2026-12-10",
     "algoritmo": "Random Forest",
     "justificacion_seleccion": "Mayor ROC-AUC y F1-Score en evaluación offline, cumplimiento de los cuatro objetivos de negocio y mejor equilibrio entre detección de incumplimientos y carga operativa.",
     "hiperparametros": {

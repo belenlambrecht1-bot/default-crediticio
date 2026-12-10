@@ -1,0 +1,234 @@
+{
+  "version_modelo": "1.0.0",
+  "fecha_empaquetado": "2026-12-10",
+  "algoritmo": "RandomForestClassifier (pipeline scikit-learn empaquetado con MLflow)",
+  "metricas_prueba": {
+    "accuracy": 0.7744,
+    "recall": 0.5653,
+    "precision": 0.4916,
+    "f1_score": 0.5259,
+    "roc_auc": 0.7696
+  },
+  "python": "3.13.18",
+  "columnas": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "clase_positiva": 1,
+  "umbral": 0.5,
+  "numericas": {
+    "LIMIT_BAL": {
+      "min": 10000,
+      "max": 1000000,
+      "default": 140000
+    },
+    "AGE": {
+      "min": 21,
+      "max": 75,
+      "default": 34
+    },
+    "BILL_AMT1": {
+      "min": -165580,
+      "max": 964511,
+      "default": 22746
+    },
+    "BILL_AMT2": {
+      "min": -69777,
+      "max": 983931,
+      "default": 21714
+    },
+    "BILL_AMT3": {
+      "min": -157264,
+      "max": 1664089,
+      "default": 20331
+    },
+    "BILL_AMT4": {
+      "min": -81334,
+      "max": 891586,
+      "default": 19185
+    },
+    "BILL_AMT5": {
+      "min": -81334,
+      "max": 927171,
+      "default": 18332
+    },
+    "BILL_AMT6": {
+      "min": -339603,
+      "max": 961664,
+      "default": 17283
+    },
+    "PAY_AMT1": {
+      "min": 0,
+      "max": 505000,
+      "default": 2116
+    },
+    "PAY_AMT2": {
+      "min": 0,
+      "max": 1684259,
+      "default": 2005
+    },
+    "PAY_AMT3": {
+      "min": 0,
+      "max": 896040,
+      "default": 1800
+    },
+    "PAY_AMT4": {
+      "min": 0,
+      "max": 400046,
+      "default": 1500
+    },
+    "PAY_AMT5": {
+      "min": 0,
+      "max": 417990,
+      "default": 1500
+    },
+    "PAY_AMT6": {
+      "min": 0,
+      "max": 528666,
+      "default": 1500
+    }
+  },
+  "categoricas": {
+    "SEX": {
+      "opciones": [
+        1,
+        2
+      ],
+      "default": 2
+    },
+    "EDUCATION": {
+      "opciones": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "default": 2
+    },
+    "MARRIAGE": {
+      "opciones": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "default": 2
+    },
+    "PAY_0": {
+      "opciones": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 0
+    },
+    "PAY_2": {
+      "opciones": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 0
+    },
+    "PAY_3": {
+      "opciones": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 0
+    },
+    "PAY_4": {
+      "opciones": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 0
+    },
+    "PAY_5": {
+      "opciones": [
+        -2,
+        -1,
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "default": 0
+    },
+    "PAY_6": {
+      "opciones": [
+        -2,
+        -1,
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "default": 0
+    }
+  }
+}

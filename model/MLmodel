@@ -16,12 +16,12 @@ flavors:
 is_signature_from_type_hint: false
 metadata:
   algoritmo: Random Forest
-  fecha_empaquetado: '2026-12-07'
+  fecha_empaquetado: '2026-12-10'
   version: 1.0.0
-mlflow_version: 3.18.0
+mlflow_version: 3.18.1
 model_id: null
 model_size_bytes: 4146030
-model_uuid: 6940ab7f236247a0adad1c7a4414b272
+model_uuid: f09b7b261f87443f80b0e8777603ecd6
 prompts: null
 saved_input_example_info:
   artifact_path: input_example.json
@@ -48,4 +48,4 @@ signature:
   outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
   params: null
 type_hint_from_example: false
-utc_time_created: '2026-12-07 00:26:13.892496'
+utc_time_created: '2026-12-10 00:03:15.210746'

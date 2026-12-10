@@ -31,12 +31,12 @@ ucimlrepo, utilizando el identificador 350.
 
 - Algoritmo: Random Forest
 - Versión: 1.0.0
-- Fecha de empaquetado: 2026-12-07
+- Fecha de empaquetado: 2026-12-10
 - Python: 3.13.18
 - Métrica principal: ROC-AUC.
 - Empaquetado: MLflow.
 - Seguimiento de experimentos: Comet ML (modo offline).
-- Despliegue: procesamiento mensual por lotes.
+- Despliegue: procesamiento mensual por lotes y aplicación web con Streamlit.
 
 El modelo incluye el pipeline completo de preparación de datos.
 
@@ -79,7 +79,9 @@ El notebook incluye:
 - Auditoría de equidad con Fairlearn.
 - Registro de experimentos en Comet ML.
 - Persistencia y empaquetado con MLflow.
-- Despliegue y monitoreo.
+- Despliegue por lotes y en tiempo real mediante Streamlit.
+- Prueba de humo de la aplicación web.
+- Monitoreo del modelo.
 - Interpretación global y local del modelo.
 - Organización del trabajo mediante sprints y backlog.
 
@@ -111,7 +113,7 @@ de la carpeta model y de un archivo de entrada válido.
 
 ### 5. Resultados y bitácora
 
-El proceso genera:
+El proceso por lotes genera:
 
 - predicciones_mes.csv: predicción de default, probabilidad
   estimada e indicador de revisión crediticia.
@@ -119,6 +121,53 @@ El proceso genera:
 - bitacora_predicciones.csv: registro histórico de las
   predicciones, datos de entrada, fecha, versión del modelo
   y tiempo promedio de procesamiento.
+
+### 6. Aplicación web con Streamlit
+
+Como complemento al procesamiento por lotes, se desarrolla
+una aplicación web que permite realizar predicciones de
+incumplimiento crediticio mediante una interfaz interactiva.
+
+Desde la raíz del repositorio, ejecutar:
+
+    streamlit run app.py
+
+La aplicación recupera el modelo previamente entrenado y
+empaquetado con MLflow desde la carpeta model/ y utiliza
+el archivo app_config.json para configurar el formulario.
+
+La aplicación permite:
+
+- Evaluar clientes individuales mediante un formulario interactivo.
+- Procesar lotes de clientes mediante archivos CSV.
+- Descargar una plantilla con las variables requeridas.
+- Validar las entradas mediante la firma de MLflow.
+- Visualizar la probabilidad estimada de incumplimiento.
+- Identificar clientes que requieren revisión crediticia.
+- Descargar las predicciones del lote.
+- Descargar la bitácora de auditoría de cada evaluación.
+
+A diferencia del script por lotes, la aplicación web genera
+bitácoras descargables por ejecución, sin mantener un registro
+histórico acumulativo en el servidor.
+
+Ambas modalidades de despliegue utilizan el mismo modelo
+Random Forest previamente entrenado, sin necesidad de
+realizar un nuevo entrenamiento.
+
+### 7. Validación de la aplicación web
+
+Se realiza una prueba de humo mediante AppTest de Streamlit
+para verificar:
+
+- El correcto inicio de la aplicación.
+- La recuperación del modelo empaquetado con MLflow.
+- La ejecución de una predicción individual.
+- La visualización de la clasificación y de la probabilidad
+  estimada de incumplimiento.
+
+Esta prueba permite detectar errores básicos de integración
+antes de publicar la aplicación en Streamlit Community Cloud.
 
 ## Monitoreo del modelo
 
@@ -146,6 +195,10 @@ ejecución del notebook.
 Solo deben cargarse modelos serializados provenientes
 de fuentes confiables.
 
+La aplicación web es de uso exclusivamente académico y
+no debe utilizarse para procesar información confidencial
+de clientes reales.
+
 ## Alcance y limitaciones
 
 El proyecto constituye una simulación académica de un proceso
@@ -157,6 +210,9 @@ extrapolables a otros mercados o contextos económicos.
 
 El lote de producción fue reservado del dataset original
 y no representa una validación temporal real.
+
+Las probabilidades estimadas por el modelo no fueron
+calibradas.
 
 El modelo funciona como herramienta de apoyo a la toma
 de decisiones y no como un mecanismo automático de

@@ -127,6 +127,9 @@ El proceso por lotes genera:
 Como complemento al procesamiento por lotes, se desarrolla
 una aplicación web que permite realizar predicciones de
 incumplimiento crediticio mediante una interfaz interactiva.
+La aplicación se encuentra publicada en Streamlit Community Cloud y está disponible en el siguiente enlace:
+
+https://default-crediticio-uba.streamlit.app/
 
 Desde la raíz del repositorio, ejecutar:
 
@@ -168,6 +171,24 @@ para verificar:
 
 Esta prueba permite detectar errores básicos de integración
 antes de publicar la aplicación en Streamlit Community Cloud.
+Una vez publicada la aplicación en Streamlit Community Cloud, se verificó el correcto funcionamiento de ambas modalidades de predicción.
+
+**Predicción individual:**
+
+- Probabilidad estimada de incumplimiento: 25,38 %.
+- Clasificación: No Default (0).
+- Sin derivación a revisión crediticia.
+
+**Predicción por lotes:**
+
+- Clientes evaluados: 3.000.
+- Clientes derivados a revisión crediticia: 743.
+- Clientes sin derivación a revisión: 2.257.
+- Tasa de revisión crediticia: 24,77 %.
+
+Los resultados agregados coinciden con los obtenidos previamente en Google Colab, aportando evidencia de la reproducibilidad del modelo en un entorno independiente.
+
+Asimismo, se verificó la descarga de los archivos de predicciones y de la bitácora de auditoría generados por la aplicación.
 
 ## Monitoreo del modelo
 
